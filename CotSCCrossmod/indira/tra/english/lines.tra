@@ -11,3 +11,9 @@
 @171 = ~Perhaps. But in this city, it's hard to tell an adventurer from a thug until it's too late. You seem decent enough, at least.~
 @180 = ~Oh... she really believes her father is just far away. I hope she's right. Poor little thing.~
 @190 = ~Well, that's... odd. I'm glad the old lady has somewhere to live, but perhaps we shouldn't hang around here too long. Just a thought.~
+
+// v1.1: original-speaker passbacks for I_C_T compatibility.
+@400 = ~Quite a sight, isn't it?~
+@401 = ~You have nothing to fear from me if you mean me no harm.~
+@402 = ~Then be on your way.~
+@403 = ~Oh, but there's no need to rush away, petal.~

@@ -13,3 +13,6 @@
 @130 = ~Dangerous, yes. Profitable, too! I've had some rather interesting... opportunities at the Sea's Bounty, just around the corner. We ought to stop by sometime, <CHARNAME>.~
 
 @140 = ~Oh, those would fetch a fortune! Just imagine the look on a merchant's face if we turned up with a unicorn. What? I said imagine! Can't a girl dream?~
+
+// v1.1: original-speaker passbacks for I_C_T compatibility.
+@400 = ~Hmph. Easier said than done.~

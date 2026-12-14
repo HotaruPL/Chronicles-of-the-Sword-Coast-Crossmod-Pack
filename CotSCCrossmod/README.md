@@ -1,5 +1,5 @@
 # Chronicles of the Sword Coast — Crossmod Pack
-Version 1.0 RC2 — release candidate
+Version 1.1 — compatibility test
 
 An optional WeiDU add-on for Chronicles of the Sword Coast (CotSC) on EET.
 It adds new interjections and conversations for installed third-party companions.
@@ -106,3 +106,14 @@ runs when a GitHub release is published. Download a generated installation
 package from Releases rather than the automatically generated source archive.
 Before a public v1.0 release, resolve outstanding author permissions, finish
 release testing and update the TP2 VERSION and both README files.
+
+## v1.1 compatibility test
+
+Converted all 83 INTERJECT_COPY_TRANS2 declarations to INTERJECT_COPY_TRANS.
+Where the final speaker was not the anchor, added a short, conditional passback
+line to that exact anchor, including the BioWare NPC anchors. Existing approved
+companion lines, conditions, globals, lookup states, and component IDs are retained.
+Existing I_C_T declarations and explicit flower/flirt branches are unchanged.
+New passbacks are English-only TRA entries and need author review.
+Static source checks only; live installation and mixed-mod dialogue tests required.
+Reinstall the existing components through WeiDU, with EET_END last.
