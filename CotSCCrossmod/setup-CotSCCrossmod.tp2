@@ -1,0 +1,890 @@
+BACKUP ~weidu_external/backup/CotSCCrossmod~
+AUTHOR ~HOTARU & MAPEK / CotSC crossmod contributors~
+VERSION ~1.0 RC2~
+LANGUAGE ~English~ ~english~ ~CotSCCrossmod/tra/english/setup.tra~
+
+// SKITIA (preserved source module)
+BEGIN @0
+DESIGNATED 0
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE (FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3EmiJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3HelJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3KalJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3RebJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3VieJ.DLG~) @3
+ACTION_IF FILE_EXISTS_IN_GAME ~QRVFLRT.DLG~ AND FILE_EXISTS_IN_GAME ~X3VieJ.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/skitia/d/flirt_vienxay.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QRVFLRT.DLG~ AND FILE_EXISTS_IN_GAME ~X3EmiJ.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/skitia/d/flirt_emily.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~ORPHFLWR.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ BEGIN
+  OUTER_SET qcxs_state = 0
+  COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/flower.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCGSUI.DLG~ AND FILE_EXISTS_IN_GAME ~QCGSUI.DLG~ AND FILE_EXISTS_IN_GAME ~X3VieJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_better_immersion_athkatla/dialogue/QCGRA.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 23 IN ~CotSC/translation/%s/qc_better_immersion_athkatla/dialogue/QCGRA.tra~ FROM ~QCGSUI.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/047_graveyard_grim_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: graveyard_grim / Vienxay / QCGSUI state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped graveyard_grim / Vienxay / QCGSUI (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCGSUI.DLG~ AND FILE_EXISTS_IN_GAME ~QCGSUI.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_better_immersion_athkatla/dialogue/QCGRA.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 23 IN ~CotSC/translation/%s/qc_better_immersion_athkatla/dialogue/QCGRA.tra~ FROM ~QCGSUI.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/046_graveyard_grim_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: graveyard_grim / Helga / QCGSUI state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped graveyard_grim / Helga / QCGSUI (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCGSUI.DLG~ AND FILE_EXISTS_IN_GAME ~QCGSUI.DLG~ AND FILE_EXISTS_IN_GAME ~X3EmiJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_better_immersion_athkatla/dialogue/QCGRA.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 4 IN ~CotSC/translation/%s/qc_better_immersion_athkatla/dialogue/QCGRA.tra~ FROM ~QCGSUI.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/045_graveyard_start_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: graveyard_start / Emily / QCGSUI state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped graveyard_start / Emily / QCGSUI (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QC50HALF.DLG~ AND FILE_EXISTS_IN_GAME ~QC50HALF.DLG~ AND FILE_EXISTS_IN_GAME ~X3KalJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_better_immersion_athkatla/dialogue/QCBRIDGE.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 22 IN ~CotSC/translation/%s/qc_better_immersion_athkatla/dialogue/QCBRIDGE.tra~ FROM ~QC50HALF.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/043_bridge_kale_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: bridge / Kale / QC50HALF state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped bridge / Kale / QC50HALF (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCANNA.DLG~ AND FILE_EXISTS_IN_GAME ~QCANNA.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/coran/tra/english/coran_old_flame.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 24 IN ~CotSC/translation/%s/coran/tra/english/coran_old_flame.tra~ FROM ~QCANNA.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/041_coran_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: coran / Vienxay / QCANNA state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped coran / Vienxay / QCANNA (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 34 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/039_manticore_vienxay_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Vienxay / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Vienxay / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/039_manticore_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Vienxay / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Vienxay / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 34 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/038_manticore_recorder_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Recorder / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Recorder / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/038_manticore_recorder_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Recorder / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Recorder / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 34 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/037_manticore_kale_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Kale / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Kale / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/037_manticore_kale_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Kale / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Kale / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 34 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/036_manticore_helga_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Helga / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Helga / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/036_manticore_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Helga / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Helga / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 34 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/035_manticore_emily_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Emily / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Emily / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/035_manticore_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Emily / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Emily / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIB0208.DLG~ AND FILE_EXISTS_IN_GAME ~BIB0208.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg0200_baldurs_gate.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 29 IN ~CotSC/translation/%s/better_immersion_beregost/bg0200_baldurs_gate.tra~ FROM ~BIB0208.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/034_mystra_girl_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: mystra_girl / Emily / BIB0208 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped mystra_girl / Emily / BIB0208 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIB0202.DLG~ AND FILE_EXISTS_IN_GAME ~BIB0202.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg0200_baldurs_gate.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 2 IN ~CotSC/translation/%s/better_immersion_beregost/bg0200_baldurs_gate.tra~ FROM ~BIB0202.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/032_half_orc_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: half_orc / Helga / BIB0202 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped half_orc / Helga / BIB0202 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BGBG0706.DLG~ AND FILE_EXISTS_IN_GAME ~BGBG0706.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg0700_baldurs_gate.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 9 IN ~CotSC/translation/%s/better_immersion_beregost/bg0700_baldurs_gate.tra~ FROM ~BGBG0706.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/030_taverns_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: taverns / Emily / BGBG0706 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped taverns / Emily / BGBG0706 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBGIT12.DLG~ AND FILE_EXISTS_IN_GAME ~KHALIJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg1200_docks.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 25 IN ~CotSC/translation/%s/better_immersion_beregost/bg1200_docks.tra~ FROM ~KHALIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/028_githyanki_kale_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: githyanki / Kale / KHALIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped githyanki / Kale / KHALIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBGIT12.DLG~ AND FILE_EXISTS_IN_GAME ~BIBGIT12.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg1200_docks.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 16 IN ~CotSC/translation/%s/better_immersion_beregost/bg1200_docks.tra~ FROM ~BIBGIT12.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/028_githyanki_kale_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: githyanki / Kale / BIBGIT12 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped githyanki / Kale / BIBGIT12 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBKOB16.DLG~ AND FILE_EXISTS_IN_GAME ~BIBKOB16.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg1200_docks.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/better_immersion_beregost/bg1200_docks.tra~ FROM ~BIBKOB16.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/027_umberlee_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: umberlee / Helga / BIBKOB16 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped umberlee / Helga / BIBKOB16 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIFFCOOK.DLG~ AND FILE_EXISTS_IN_GAME ~BIFFCOOK.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/friendly_arm_inn.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 9 IN ~CotSC/translation/%s/better_immersion_beregost/friendly_arm_inn.tra~ FROM ~BIFFCOOK.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/025_fai_cook_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: fai_cook / Helga / BIFFCOOK state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped fai_cook / Helga / BIFFCOOK (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIFATRV.DLG~ AND FILE_EXISTS_IN_GAME ~BIFATRV.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/friendly_arm_inn.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 1 IN ~CotSC/translation/%s/better_immersion_beregost/friendly_arm_inn.tra~ FROM ~BIFATRV.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/024_fai_traveller_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: fai_traveller / Vienxay / BIFATRV state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped fai_traveller / Vienxay / BIFATRV (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BICORC01.DLG~ AND FILE_EXISTS_IN_GAME ~BICORC01.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/carnival.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 45 IN ~CotSC/translation/%s/better_immersion_beregost/carnival.tra~ FROM ~BICORC01.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/023_orc_archer_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: orc_archer / Helga / BICORC01 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped orc_archer / Helga / BICORC01 (anchor missing or ambiguous)~
+  END
+END
+
+// Fire Eater: both opening states share the same SAY text, so
+// STATE_WHICH_SAYS returns -2. Locate the two Imoen-dependent greetings
+// by their actual compiled state triggers, without altering the DLG here.
+ACTION_IF FILE_EXISTS_IN_GAME ~BICFIRE1.DLG~ AND (FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ OR FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~) BEGIN
+  OUTER_SET qcxs_fire_count = 0
+  OUTER_SET qcxs_fire_state_a = 0
+  OUTER_SET qcxs_fire_state_b = 0
+  COPY_EXISTING ~BICFIRE1.DLG~ ~override~
+    READ_ASCII 0x0 qcxs_fire_sig (8)
+    PATCH_IF (~%qcxs_fire_sig%~ STRING_EQUAL ~DLG V1.0~) BEGIN
+      READ_LONG 0x08 qcxs_fire_num_states
+      READ_LONG 0x0c qcxs_fire_states_off
+      READ_LONG 0x18 qcxs_fire_triggers_off
+      READ_LONG 0x1c qcxs_fire_num_triggers
+      FOR (qcxs_fire_i = 0; qcxs_fire_i < qcxs_fire_num_states; ++qcxs_fire_i) BEGIN
+        READ_LONG (qcxs_fire_states_off + qcxs_fire_i * 0x10 + 0x0c) qcxs_fire_tidx
+        PATCH_IF (qcxs_fire_tidx >= 0 AND qcxs_fire_tidx < qcxs_fire_num_triggers) BEGIN
+          READ_LONG (qcxs_fire_triggers_off + qcxs_fire_tidx * 8) qcxs_fire_toff
+          READ_LONG (qcxs_fire_triggers_off + qcxs_fire_tidx * 8 + 4) qcxs_fire_tlen
+          PATCH_IF (qcxs_fire_tlen > 0 AND qcxs_fire_toff >= 0 AND qcxs_fire_toff + qcxs_fire_tlen <= SOURCE_SIZE) BEGIN
+            READ_ASCII qcxs_fire_toff qcxs_fire_trigger (qcxs_fire_tlen)
+            PATCH_IF ((~%qcxs_fire_trigger%~ STRING_CONTAINS_REGEXP ~Imoen2~) = 0) BEGIN
+              PATCH_IF (qcxs_fire_count = 0) BEGIN
+                SET qcxs_fire_state_a = qcxs_fire_i
+              END ELSE BEGIN
+                SET qcxs_fire_state_b = qcxs_fire_i
+              END
+              SET qcxs_fire_count += 1
+            END
+          END
+        END
+      END
+    END
+  BUT_ONLY_IF_IT_CHANGES
+  ACTION_IF (qcxs_fire_count = 2) BEGIN
+    PRINT ~CotSC crossmod: Fire Eater opening states %qcxs_fire_state_a% and %qcxs_fire_state_b%~
+    OUTER_FOR (qcxs_fire_route = 0; qcxs_fire_route < 2; ++qcxs_fire_route) BEGIN
+      ACTION_IF (qcxs_fire_route = 0) BEGIN
+        OUTER_SET qcxs_state = qcxs_fire_state_a
+      END ELSE BEGIN
+        OUTER_SET qcxs_state = qcxs_fire_state_b
+      END
+      ACTION_IF FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ BEGIN
+        COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/022_fire_eater_kale_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+        PRINT ~CotSC crossmod: fire_eater / Kale / BICFIRE1 state %qcxs_state%~
+      END
+      ACTION_IF FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ BEGIN
+        COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/021_fire_eater_recorder_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+        PRINT ~CotSC crossmod: fire_eater / Recorder / BICFIRE1 state %qcxs_state%~
+      END
+      ACTION_IF FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ BEGIN
+        COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/020_fire_eater_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+        PRINT ~CotSC crossmod: fire_eater / Emily / BICFIRE1 state %qcxs_state%~
+      END
+    END
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped Fire Eater (expected two Imoen-dependent opening states; found %qcxs_fire_count%)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBELF01.DLG~ AND FILE_EXISTS_IN_GAME ~BIBELF01.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/beregost_citizens.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 5 IN ~CotSC/translation/%s/better_immersion_beregost/beregost_citizens.tra~ FROM ~BIBELF01.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/019_beregost_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: beregost / Emily / BIBELF01 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped beregost / Emily / BIBELF01 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 38 IN ~CotSC/translation/%s/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ FROM ~QCALFIE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/018_elephant_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: elephant / Helga / QCALFIE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped elephant / Helga / QCALFIE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 38 IN ~CotSC/translation/%s/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ FROM ~QCALFIE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/017_elephant_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: elephant / Vienxay / QCALFIE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped elephant / Vienxay / QCALFIE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 38 IN ~CotSC/translation/%s/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ FROM ~QCALFIE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/015_elephant_recorder_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: elephant / Recorder / QCALFIE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped elephant / Recorder / QCALFIE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~IMOEN2_.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 46 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~IMOEN2_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/014_horse_vienxay_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Vienxay / IMOEN2_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Vienxay / IMOEN2_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 33 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~QCHORSE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/014_horse_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Vienxay / QCHORSE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Vienxay / QCHORSE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~IMOEN2_.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 46 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~IMOEN2_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/012_horse_helga_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Helga / IMOEN2_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Helga / IMOEN2_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 33 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~QCHORSE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/012_horse_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Helga / QCHORSE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Helga / QCHORSE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~IMOEN2_.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 46 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~IMOEN2_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/011_horse_emily_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Emily / IMOEN2_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Emily / IMOEN2_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 33 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~QCHORSE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/011_horse_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Emily / QCHORSE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Emily / QCHORSE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~X3HelgaJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCETHEL.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 10 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCETHEL.TRA~ FROM ~QCETHEL.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/010_ethel_helga_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: ethel / Helga / QCETHEL state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped ethel / Helga / QCETHEL (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~X3VienJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCETHEL.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 10 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCETHEL.TRA~ FROM ~QCETHEL.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/009_ethel_vienxay_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: ethel / Vienxay / QCETHEL state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped ethel / Vienxay / QCETHEL (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCETHEL.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 10 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCETHEL.TRA~ FROM ~QCETHEL.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/008_ethel_kale_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: ethel / Kale / QCETHEL state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped ethel / Kale / QCETHEL (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCETHEL.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 10 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCETHEL.TRA~ FROM ~QCETHEL.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/007_ethel_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: ethel / Emily / QCETHEL state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped ethel / Emily / QCETHEL (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~RASAADJ_.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 32 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~RASAADJ_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/006_astarion_kale_5.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Kale / RASAADJ_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Kale / RASAADJ_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~VICONJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 31 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~VICONJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/006_astarion_kale_4.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Kale / VICONJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Kale / VICONJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~KHALIJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 30 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~KHALIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/006_astarion_kale_3.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Kale / KHALIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Kale / KHALIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~KAGAIJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 29 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~KAGAIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/006_astarion_kale_2.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Kale / KAGAIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Kale / KAGAIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~AJANTJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 28 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~AJANTJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/006_astarion_kale_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Kale / AJANTJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Kale / AJANTJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~X3KaleJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 13 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~QCASTAR.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/006_astarion_kale_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Kale / QCASTAR state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Kale / QCASTAR (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~RASAADJ_.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 32 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~RASAADJ_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/004_astarion_recorder_5.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Recorder / RASAADJ_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Recorder / RASAADJ_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~VICONJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 31 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~VICONJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/004_astarion_recorder_4.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Recorder / VICONJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Recorder / VICONJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~KHALIJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 30 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~KHALIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/004_astarion_recorder_3.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Recorder / KHALIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Recorder / KHALIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~KAGAIJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 29 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~KAGAIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/004_astarion_recorder_2.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Recorder / KAGAIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Recorder / KAGAIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~AJANTJ.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 28 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~AJANTJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/004_astarion_recorder_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Recorder / AJANTJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Recorder / AJANTJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 13 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~QCASTAR.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/004_astarion_recorder_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Recorder / QCASTAR state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Recorder / QCASTAR (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCMERLEE.DLG~ AND FILE_EXISTS_IN_GAME ~QCMERLEE.DLG~ AND FILE_EXISTS_IN_GAME ~X3RecJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCMERLEE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 71 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCMERLEE.TRA~ FROM ~QCMERLEE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/003_merlee_recorder_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: merlee / Recorder / QCMERLEE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped merlee / Recorder / QCMERLEE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCMERLEE.DLG~ AND FILE_EXISTS_IN_GAME ~QCMERLEE.DLG~ AND FILE_EXISTS_IN_GAME ~X3milyJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCMERLEE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 71 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCMERLEE.TRA~ FROM ~QCMERLEE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/001_merlee_emily_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: merlee / Emily / QCMERLEE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped merlee / Emily / QCMERLEE (anchor missing or ambiguous)~
+  END
+END
+
+BEGIN @1
+DESIGNATED 1
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE (FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ OR FILE_EXISTS_IN_GAME ~rh#IsrJ.DLG~) @3
+ACTION_IF FILE_EXISTS_IN_GAME ~QC90DWAR.DLG~ AND FILE_EXISTS_IN_GAME ~QC90DWAR.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsrJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_better_immersion_athkatla/dialogue/QCTEMP.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 10 IN ~CotSC/translation/%s/qc_better_immersion_athkatla/dialogue/QCTEMP.tra~ FROM ~QC90DWAR.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/044_caelar_dwarf_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: caelar_dwarf / Isra / QC90DWAR state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped caelar_dwarf / Isra / QC90DWAR (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QRVDEL.DLG~ AND FILE_EXISTS_IN_GAME ~QRVDEL.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsrJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qriv_houses/tra/qriv_houses.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 246 IN ~CotSC/translation/%s/qriv_houses/tra/qriv_houses.tra~ FROM ~QRVDEL.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/042_delgado_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: delgado / Isra / QRVDEL state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped delgado / Isra / QRVDEL (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 34 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/040_manticore_isra_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Isra / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Isra / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 14 IN ~CotSC/translation/%s/qc_firewine_dungeon_expansion/dialogue/QCFMANTC.tra~ FROM ~QCFMANTC.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/040_manticore_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: manticore / Isra / QCFMANTC state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped manticore / Isra / QCFMANTC (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIB0208.DLG~ AND FILE_EXISTS_IN_GAME ~BIB0208.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg0200_baldurs_gate.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 29 IN ~CotSC/translation/%s/better_immersion_beregost/bg0200_baldurs_gate.tra~ FROM ~BIB0208.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/033_mystra_girl_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: mystra_girl / Isra / BIB0208 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped mystra_girl / Isra / BIB0208 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~ORPHAL.DLG~ AND FILE_EXISTS_IN_GAME ~ORPHAL.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/orphanage/dialogue/ORPHAN_QUEST.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 118 IN ~CotSC/translation/%s/better_immersion_beregost/orphanage/dialogue/ORPHAN_QUEST.tra~ FROM ~ORPHAL.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/031_allesia_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: allesia / Isra / ORPHAL state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped allesia / Isra / ORPHAL (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBGIT12.DLG~ AND FILE_EXISTS_IN_GAME ~BIBGIT12.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg1200_docks.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 16 IN ~CotSC/translation/%s/better_immersion_beregost/bg1200_docks.tra~ FROM ~BIBGIT12.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/029_githyanki_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: githyanki / Isra / BIBGIT12 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped githyanki / Isra / BIBGIT12 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBKOB13.DLG~ AND FILE_EXISTS_IN_GAME ~BIBKOB13.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/better_immersion_beregost/bg1300_citizens.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 4 IN ~CotSC/translation/%s/better_immersion_beregost/bg1300_citizens.tra~ FROM ~BIBKOB13.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/026_kobold_shame_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: kobold_shame / Isra / BIBKOB13 state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped kobold_shame / Isra / BIBKOB13 (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 38 IN ~CotSC/translation/%s/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ FROM ~QCALFIE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/016_elephant_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: elephant / Isra / QCALFIE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped elephant / Isra / QCALFIE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~IMOEN2_.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 46 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~IMOEN2_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/013_horse_isra_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Isra / IMOEN2_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Isra / IMOEN2_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~QCHORSE.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCHORSE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 33 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCHORSE.TRA~ FROM ~QCHORSE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/013_horse_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: horse / Isra / QCHORSE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped horse / Isra / QCHORSE (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~RASAADJ_.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 32 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~RASAADJ_.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/005_astarion_isra_5.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Isra / RASAADJ_ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Isra / RASAADJ_ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~VICONJ.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 31 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~VICONJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/005_astarion_isra_4.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Isra / VICONJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Isra / VICONJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~KHALIJ.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 30 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~KHALIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/005_astarion_isra_3.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Isra / KHALIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Isra / KHALIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~KAGAIJ.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 29 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~KAGAIJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/005_astarion_isra_2.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Isra / KAGAIJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Isra / KAGAIJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~AJANTJ.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 28 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~AJANTJ.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/005_astarion_isra_1.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Isra / AJANTJ state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Isra / AJANTJ (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~QCASTAR.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCASTAR.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 13 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCASTAR.TRA~ FROM ~QCASTAR.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/005_astarion_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: astarion / Isra / QCASTAR state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped astarion / Isra / QCASTAR (anchor missing or ambiguous)~
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCMERLEE.DLG~ AND FILE_EXISTS_IN_GAME ~QCMERLEE.DLG~ AND FILE_EXISTS_IN_GAME ~rh#IsraJ.DLG~ AND FILE_EXISTS ~CotSC/translation/english/Quests_and_Challenges/DLG/QCMERLEE.TRA~ BEGIN
+  OUTER_SET qcxs_state = STATE_WHICH_SAYS 71 IN ~CotSC/translation/%s/Quests_and_Challenges/DLG/QCMERLEE.TRA~ FROM ~QCMERLEE.DLG~
+  ACTION_IF qcxs_state >= 0 BEGIN
+    COMPILE EVALUATE_BUFFER ~CotSCCrossmod/skitia/d/002_merlee_isra_0.d~ USING ~CotSCCrossmod/skitia/tra/english/lines.tra~
+    PRINT ~CotSC crossmod: merlee / Isra / QCMERLEE state %qcxs_state%~
+  END ELSE BEGIN
+    PRINT ~CotSC crossmod: skipped merlee / Isra / QCMERLEE (anchor missing or ambiguous)~
+  END
+END
+
+// INDIRA (preserved source module)
+BEGIN @2000
+DESIGNATED 2
+REQUIRE_PREDICATE GAME_IS ~eet~ @2001
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~J#IndiJ.DLG~ @2002
+
+// Install after CotSC and Indira's own interjection component, before EET_END.
+// Each scene is optional if its CotSC source component was not installed.
+
+// All original elephant reactions converge on Alfie's QCAF_MAIN (@38).
+// Use the same source-verified anchor as the Skitia/Isra interjections.
+// This avoids reliance on the BG1 Imoen dialogue before or after EET_END.
+ACTION_IF FILE_EXISTS_IN_GAME ~QCALFIE.DLG~ BEGIN
+  OUTER_SET qc_ind_ele_state = STATE_WHICH_SAYS 38 IN ~CotSC/translation/%s/Quests_and_Challenges/Eastern_Carnival/qccarncol/qcalfie.tra~ FROM ~QCALFIE.DLG~
+  ACTION_IF (qc_ind_ele_state < 0) BEGIN
+    FAIL ~CotSC-Indira elephant: cannot locate Alfie's common dialogue continuation; cancelling rather than inserting Indira in the wrong place.~
+  END
+  COMPILE EVALUATE_BUFFER ~CotSCCrossmod/indira/d/01_eastern_carnival_elephant.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+  PRINT ~CotSC crossmod: elephant / Indira / QCALFIE state %qc_ind_ele_state%~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCFMANTC.DLG~ BEGIN
+  // v1.5's QCFMANTC source places the continuation speeches at 6 and 9.
+  // Verify structure against the installed DLG before patching it.
+  COPY_EXISTING ~QCFMANTC.DLG~ ~override~
+    READ_LONG 0x08 qc_ind_m_count
+    READ_LONG 0x0c qc_ind_m_table
+    PATCH_IF (qc_ind_m_count < 11) BEGIN
+      PATCH_FAIL ~CotSC-Indira: unexpected QCFMANTC state count (fewer than 11).~
+    END
+    READ_STRREF (qc_ind_m_table + 6 * 0x10) qc_ind_m_s6
+    READ_STRREF (qc_ind_m_table + 7 * 0x10) qc_ind_m_s7
+    READ_STRREF (qc_ind_m_table + 9 * 0x10) qc_ind_m_s9
+    READ_STRREF (qc_ind_m_table + 10 * 0x10) qc_ind_m_s10
+    PATCH_IF NOT (~%qc_ind_m_s6%~ STRING_EQUAL ~%qc_ind_m_s9%~) BEGIN
+      PATCH_FAIL ~CotSC-Indira: QCFMANTC first continuation states differ; unsafe to patch.~
+    END
+    PATCH_IF NOT (~%qc_ind_m_s7%~ STRING_EQUAL ~%qc_ind_m_s10%~) BEGIN
+      PATCH_FAIL ~CotSC-Indira: QCFMANTC second continuation states differ; unsafe to patch.~
+    END
+  BUT_ONLY_IF_IT_CHANGES
+  COMPILE ~CotSCCrossmod/indira/d/02_firewine_manticore.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BICOGRE1.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/03_carnival_half_ogre.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BGBG0810.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/04_baldurs_gate_tiefling.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~PWYCOOK.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/05_purple_wyrm_troll.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBHOB14.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/06_baldurs_gate_hobgoblin.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBGIT12.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/07_baldurs_gate_githyanki.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIBHAL16.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/08_baldurs_gate_halfling.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BIB0208.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/09_baldurs_gate_elven_girl.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~QCETHEL.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/indira/d/10_auntie_ethel.d~ USING ~CotSCCrossmod/indira/tra/%LANGUAGE%/lines.tra~
+END
+
+// ALASSA (preserved source module)
+BEGIN @3000
+DESIGNATED 3
+REQUIRE_PREDICATE GAME_IS ~eet~ @3001
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~D0ALASJ.DLG~ @3002
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~D0ALASSA.CRE~ @3003
+
+// Install after CotSC and Alassa, before EET_END.
+// Each scene is optional when the corresponding CotSC component is absent.
+ACTION_IF FILE_EXISTS_IN_GAME ~QRVHALF.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/alassa/d/01_river_halfling.d~ USING ~CotSCCrossmod/alassa/tra/%LANGUAGE%/lines.tra~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~QRVBAL.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/alassa/d/02_baldie_shop.d~ USING ~CotSCCrossmod/alassa/tra/%LANGUAGE%/lines.tra~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~QC40GNOM.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/alassa/d/03_slums_gnome.d~ USING ~CotSCCrossmod/alassa/tra/%LANGUAGE%/lines.tra~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~QCDHF1.DLG~ BEGIN
+  COMPILE ~CotSCCrossmod/alassa/d/04_docks_halfling.d~ USING ~CotSCCrossmod/alassa/tra/%LANGUAGE%/lines.tra~
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~QCUSIR.DLG~ BEGIN
+  // Source-verified CotSC v1.5: QCUSIR 8 is 'advice', reached AFTER the
+  // entire 'look' companion chain and any Imoen exchange. Nalia has no
+  // interjection in the supplied v1.5 Sirian source; see README.
+  COMPILE ~CotSCCrossmod/alassa/d/05_unicorn_grove.d~ USING ~CotSCCrossmod/alassa/tra/%LANGUAGE%/lines.tra~
+END

@@ -1,0 +1,15 @@
+// Original dialogue text for the five Alassa crossmod encounters.
+// Each interjection uses its own one-shot global via INTERJECT_COPY_TRANS.
+@100 = ~Oh, so a wife's just someone to clean up after you, is she? Hah! Good luck finding a woman foolish enough to put up with that.~
+@101 = ~Pff! If that's all you've got to say, you might as well move along.~
+
+@110 = ~Well, if it isn't Baldie! Still keeping this old shack afloat?~
+@111 = ~Alassa! How's life treating you? Not picking too many pockets, I hope?~
+@112 = ~A girl's got to make a living, doesn't she? Besides, I probably make more on the streets than you do in this soggy little shop.~
+@113 = ~Hah! Same old Alassa. I see you've found yourself some companions. Keep an eye on this one, friends. She's a handful!~
+
+@120 = ~Life's short, darling. You can work yourself into an early grave waiting for riches to fall into your lap, or you can take what you want. I know which I'd rather do.~
+
+@130 = ~Dangerous, yes. Profitable, too! I've had some rather interesting... opportunities at the Sea's Bounty, just around the corner. We ought to stop by sometime, <CHARNAME>.~
+
+@140 = ~Oh, those would fetch a fortune! Just imagine the look on a merchant's face if we turned up with a unicorn. What? I said imagine! Can't a girl dream?~

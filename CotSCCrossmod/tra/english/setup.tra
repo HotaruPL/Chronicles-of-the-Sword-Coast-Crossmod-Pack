@@ -1,0 +1,13 @@
+@0 = ~CotSC crossmod: Skitia NPCs (Emily, Helga, Kale, Recorder, Vienxay)~
+@1 = ~CotSC crossmod: Isra~
+@2 = ~This crossmod requires EET.~
+@3 = ~None of the corresponding NPC dialogues were found. Install the NPC mod(s) first.~
+
+@2000 = ~CotSC x Indira: companion interjections~
+@2001 = ~EET is required.~
+@2002 = ~Indira dialogue J#IndiJ is required (install her main and interjection components first).~
+
+@3000 = ~CotSC - Crossmod reactions for Alassa (BG2)~
+@3001 = ~This component requires EET.~
+@3002 = ~Install the Alassa NPC mod first (D0ALASJ.DLG missing).~
+@3003 = ~Install the Alassa NPC mod first (D0ALASSA.CRE missing).~

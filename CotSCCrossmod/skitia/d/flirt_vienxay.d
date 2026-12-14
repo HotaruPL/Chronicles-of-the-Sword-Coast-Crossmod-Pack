@@ -1,0 +1,12 @@
+APPEND ~QRVFLRT~
+IF WEIGHT #-1 ~InParty("X3Vie") InMyArea("X3Vie") !StateCheck("X3Vie",CD_STATE_NOTVALID) Global("QCXSFlirtVienxay","GLOBAL",0)~ THEN BEGIN QCXS_FLIRT_Vienxay
+  SAY @161
+  IF ~~ THEN DO ~SetGlobal("QCXSFlirtVienxay","GLOBAL",1)~ EXTERN ~X3VieJ~ QCXS_FLIRT_Vienxay_REPLY
+END
+END
+APPEND ~X3VieJ~
+IF ~False()~ THEN BEGIN QCXS_FLIRT_Vienxay_REPLY
+  SAY @162
+  IF ~~ THEN EXIT
+END
+END
